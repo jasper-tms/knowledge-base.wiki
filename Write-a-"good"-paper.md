@@ -1,3 +1,7 @@
+I threw this together one day during the pandemic. I didn't spend too much time on it so I don't necessarily endorse the ideas here all that strongly.
+
+---
+
 What makes a **good** scientific paper? If you're a scientist and you're either writing a paper yourself or providing feedback on someone else's paper, it's helpful to be able to concretely answer this question. If you're writing, this gives you something to aim at. If you're providing feedback, this gives you a rubric against which you can evaluate the draft you're reading. Experienced scientists will likely be able to point you to a few of their favorite papers, and they may even be able to explain some general principles of what makes a good paper in their mind as a way of explaining why they like those papers in particular. If you've read many scientific papers, you may be able to do the same. Being a 5th year PhD student at the time of writing this, I've read a lot of papers in the past few years and I've writing a few papers, and this is my attempt at putting into words some of my answers to the question "What makes a good scientific paper?" based on those experiences.
 
 First of all, it's useful to draw a distinction between two somewhat (thought not entirely) separate aspects of a paper: what research and experiments were actually were done in the project, and how the results of that research are presented in the form of a paper. Scientists such as graduate students and postdocs usually go back and forth between a phase usually lasting multiple years of mainly doing experiments and collecting data, and then a phase often lasting 6-12 months (but this can vary widely) of creating figures and writing a manuscript about their work. For a given set of work that was performed in the first phase, there is a huge range of possible ways to shape it into a paper in the second phase. The content of this note has solely to do with that second phase; while it's pretty standard to have discussion with labmates about how to do well-motivated research and plan meaningful experiments, I feel like it's somewhat harder/rarer to get good concrete advice about principles to follow during the second phase. I've often heard advice like "writing a good paper is all about shaping your results into a good story" but that kind of statement is vague enough that it's not really helpful, and it just pushes the question back one step to "So how does one shape results into a good story?" which I haven't heard particularly many answers to. So here, the specific question I'm sharing my thoughts on is "assuming you (or your friend asking you to review their manuscript) have already done some set of research and experiments, what should you/your friend aim to do when writing a paper draft to have the best chance of producing what many people would consider a 'good' paper?" I'll share thoughts on three different factors I think are worth keeping in mind:
@@ -10,10 +14,6 @@ Readers can easily understand how each section of the results builds on the prev
 
 ### 3. Every detail has clearly received attention
 This includes things like pointing out errors or confusing things in the draft's text or figure panels.
-
-
-
-
 
 
 
