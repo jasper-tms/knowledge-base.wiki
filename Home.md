@@ -1,8 +1,8 @@
 Welcome to the knowledge-base wiki!
 
 ## Software tips and tricks
-- [ffmpeg](Software-tips-and-tricks:-ffmpeg)
-- [git](Software-tips-and-tricks:-git)
+- [ffmpeg](../wiki/Software-tips-and-tricks:-ffmpeg)
+- [git](../wiki/Software-tips-and-tricks:-git)
 
 ## Science utils
 - [[Note-taking and to-do list apps]]
