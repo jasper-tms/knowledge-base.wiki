@@ -26,7 +26,13 @@ As of 2022, I use and recommend [Zotero](#zotero).
 
 
 ## Other citation-related tools
-* Each journal has a standard abbreviation (e.g. `Nature Communications` -> `Nat. Commun.`) specified by [ISO4](https://www.iso.org/standard/3569.html). The original specification is behind a paywall but you can find each journal's abbreviations on other sites:
-  * [NCBI's National Library of Medicine catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog/journals) (e.g. [PLoS Biol.](https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=%22PLOS+biology%22))
-  * [Academic Accelerator](https://academic-accelerator.com) (e.g. [Nat. Commun.](https://academic-accelerator.com/Journal-Abbreviation/Nature-Communications))
-  * [This WSL page](https://www.wsl.ch/en/publicationssearch/list-of-journal-abbreviations.html) (seems a bit less complete than others though)
+### Journal abbreviations
+Each journal has an official abbreviation (e.g. `Nature Communications` -> `Nat. Commun.`) specified by [ISO4](https://www.iso.org/standard/3569.html). The original specification is behind a paywall but you can find each journal's abbreviations on other sites:
+- [NCBI's National Library of Medicine catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog/journals) (e.g. [PLoS Biol.](https://www.ncbi.nlm.nih.gov/nlmcatalog/?term=%22PLOS+biology%22))
+- [Academic Accelerator](https://academic-accelerator.com) (e.g. [Nat. Commun.](https://academic-accelerator.com/Journal-Abbreviation/Nature-Communications))
+- [This WSL page](https://www.wsl.ch/en/publicationssearch/list-of-journal-abbreviations.html) (seems a bit less complete than others though)
+
+### Citation styles
+The "Official repository for Citation Style Language (CSL) citation styles" can be found at https://github.com/citation-style-language/styles. You can find citation styles here for basically every journal, e.g. `nature.csl`, `science-without-titles.csl`, `ieee.csl`, etc. These .csl files can be easily imported into citation managers like Zotero to allow you to easily format your inline citations and your bibliographies in the same way as any journal.
+
+The CSL language is not terribly hard to learn the basics of, meaning you can make tweaks to citation styles just by opening the .csl file in a text editor and hacking around until you figure out how to make the tweak you want. Hardcore users can consult the full CSL specification [here](https://docs.citationstyles.org/en/stable/specification.html).
