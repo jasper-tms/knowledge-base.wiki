@@ -1,4 +1,3 @@
-## Citation managers
 Despite the fact that literally everyone in science needs to deal with citations, somehow, all citation managers I’ve ever had the displeasure of working with suck in some serious ways. A common struggles is that when working in google docs, there are multiple different types of authentication that can play a role:
 * The account that is authenticated for Google Chrome
 * The account that is authenticated for Google Docs
