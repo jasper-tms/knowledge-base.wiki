@@ -7,7 +7,7 @@ Welcome to the knowledge-base wiki!
 ## Science utils
 - [[Note-taking and to-do list apps]]
 - [[PDF managers]] (for organizing libraries of scientific papers)
-- [[Citation managers]]
+- [[Citation managers]] (for adding citations and bibliographies to your Word docs or Google docs)
 - [[Find papers]]
 - [[Find grants]]
 - [Find scientific images](Scientific-image-aggregators)
