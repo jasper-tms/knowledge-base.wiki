@@ -30,6 +30,12 @@ This is an easy way to reduce the filesize of a large video, usually only sacrif
 
 # Misc common operations
 
+### To drop frames to achieve a lower framerate
+
+    ffmpeg -i input.mp4 -r 20 output.mp4
+
+- `-r` gives the new framerate
+
 ### To cut/crop a particular time range out of a longer video [(source)](https://stackoverflow.com/questions/18444194/cutting-the-videos-based-on-start-and-end-time-using-ffmpeg)
     ffmpeg -i input.mp4 -ss 00:01:00.05 -to 00:02:00 output.mp4
 - `-ss` gives start time (`hh:mm:ss.ss` -> hour, minute, second and fraction of a second)
@@ -47,6 +53,16 @@ Add `-an` to the command before the output name
 If you just want to use single filters to do simple manipulations, you can use the `-vf` syntax (one input, one output). If you want do unlock the full power of ffmpeg, you'll want to use `-filter_complex` operations (any number of inputs, any number of outputs). Below I provide examples of both.
 
 ## Some `-vf` examples
+
+### To speed up or slow down the playback
+See [setpts ("set presentation timestamp") documentation](https://ffmpeg.org/ffmpeg-filters.html#setpts_002c-asetpts)
+
+    ffmpeg -i input.mp4 -vf 'setpts=0.1*PTS' output.mp4
+
+- `setpts=0.1*PTS` provides a 10x speedup
+- `setpts=0.5*PTS` provides a 2x speedup
+- `setpts=2*PTS` provides a 2x slowdown
+
 
 ### To crop a video’s width and/or height ([source](https://video.stackexchange.com/questions/4563/how-can-i-crop-a-video-with-ffmpeg))
     ffmpeg -i input.mp4 -vf "crop=in_w-1600:in_h-100" output.mp4
