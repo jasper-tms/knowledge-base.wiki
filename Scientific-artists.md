@@ -1,3 +1,4 @@
 - [Greg Dunn](https://www.gregadunn.com/)
 - [Julia Kuhl](https://somedonkey.work/): Can be commissioned for journal cover art and such. We worked with her to do cover art for Kuan, Phelps et al. 2020 Nature Neuroscience.
 - [Marzia Munafò](https://www.munafomarzia.com/)
+- [Laura Canil](https://www.canilvisuals.com/) ([twitter](https://twitter.com/laura_canil/status/1622866754086096896))
