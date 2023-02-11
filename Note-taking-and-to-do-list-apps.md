@@ -30,6 +30,7 @@ Here's how I've been doing things:
 
 #### Downsides
 - The GitHub mobile app lacks a lot of features. You can interact with issues no problem, but currently (Aug 2022), you can't interact with wikis at all. A reasonable workaround is to instead use your phone's web browser app (Chrome/Safari) to interact with GitHub. Through the browser you can interact with both issues and wikis. It's a bit annoying to not have a better dedicated app, but it's not so bad.
+- Lack of fine-grained permissions control. Permissions are controlled only at the level of a repo, meaning you can't just share one wiki page or one issue with someone.
 
 
 ## Alternatives
