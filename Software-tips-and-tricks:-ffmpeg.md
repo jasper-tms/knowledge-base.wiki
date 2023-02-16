@@ -150,3 +150,36 @@ Take a video and make a new one that plays its second half, then its second half
 To convert a `.heic` image (a format for iPhone photos) to `.jpg` or any other format, don’t use ffmpeg because it doesn’t support heic yet, instead use the mac-native program sips ([source](https://apple.stackexchange.com/a/410920))
 
     sips -s format jpeg myfile.heic --out myfile.jpg
+
+# Investigating Apple/Dropbox's video format choice
+When I take videos on my iPhone and then have Dropbox upload them, they end up as `.mov` files with this video format:
+```
+> ffprobe apple-dropbox-video.mov
+...
+    Stream #0:0(und): Video: hevc (Main 10) (hvc1 / 0x31637668), yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67), 1920x1080, 3349 kb/s, 29.87 fps, 30 tbr, 600 tbn, 600 tbc (default)
+    Metadata:
+      rotate          : 90
+      creation_time   : 2023-02-16T08:42:03.000000Z
+      handler_name    : Core Media Video
+      encoder         : HEVC
+...
+```
+(I'm not sure if this format results from choices made by Apple or by Dropbox – I might try to figure that out at some point.)
+
+If I try to do something simple like `ffmpeg -i apple-dropbox-video.mov apple-dropbox-video.ffmpeg.mov`, the colors look like shit – see original video on left and ffmpeg output on right:  
+![Screen Shot 2023-02-16 at 10 25 54 AM](https://user-images.githubusercontent.com/23616964/219324714-1ecb526e-767e-4abf-98ed-276dcdd31089.png) ![Screen Shot 2023-02-16 at 10 25 56 AM](https://user-images.githubusercontent.com/23616964/219324754-e2a7579e-6cf2-43a1-9c6f-ba69fbca5142.png)  
+The output video has
+```
+> ffprobe apple-dropbox-video.ffmpeg.mov
+...
+    Stream #0:0: Video: h264 (High 10) (avc1 / 0x31637661), yuv420p10le, 1080x1920, 1211 kb/s, 30 fps, 30 tbr, 15360 tbn, 60 tbc (default)
+    Metadata:
+      handler_name    : Core Media Video
+      encoder         : Lavc58.91.100 libx264
+...
+```
+Clearly a number of things are different, but not all these differences are related to color. From a bunch of googling and testing, it looks like the `bt2020nc/bt2020/arib-std-b67` part of the original video is the part related to color, and I can keep that by adding `-colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67` to my ffmpeg command, like so:
+
+    ffmpeg -i apple-dropbox-video.mov -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 apple-dropbox-video.ffmpeg.mov
+
+This properly gives me the `yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67)` line when I `ffprobe` this output video, and the output video indeed looks very similar to the input video. However the output is still in h264 (avc) format, whereas we probably want it in the newer h265 (hevc) format. I'll add more info soon about formats.
