@@ -151,10 +151,22 @@ To convert a `.heic` image (a format for iPhone photos) to `.jpg` or any other f
 
     sips -s format jpeg myfile.heic --out myfile.jpg
 
+# Video encoders
+### [H.264 aka "AVC"](https://en.wikipedia.org/wiki/Advanced_Video_Coding) (older)
+- [FFMPEG page for H.264 encoding](https://trac.ffmpeg.org/wiki/Encode/H.264)
+- Use `-c:v libx264` to specify you want to encode has H.264.
+- The CRF (constant rate factor) determines quality. "23 is the default. ... A lower value generally leads to higher quality, and a subjectively sane range is 17–28. Consider 17 or 18 to be visually lossless or nearly so; it should look the same or nearly the same as the input but it isn't technically lossless. The range is exponential, so increasing the CRF value +6 results in roughly half the bitrate / file size, while -6 leads to roughly twice the bitrate." Set this with `-crf $num`.
+- Read the FFMPEG page for more customizability.
+
+### [H.265 aka "HEVC"](https://en.wikipedia.org/wiki/High_Efficiency_Video_Coding) (newer)
+- [FFMPEG page for H.265 encoding](https://trac.ffmpeg.org/wiki/Encode/H.265). "25–50% bitrate savings compared to H.264 video encoded with libx264, while retaining the same visual quality."
+- Use `-c:v libx265 -tag:v hvc1` to specify you want to encode as H.265, and add a tag that allows H.265 videos to be opened by Macs without complaints.
+- `-crf $num` is again an important option here, but this time "The default is 28, and it should visually correspond to libx264 video at CRF 23, but result in about half the file size."
+
 # Investigating Apple/Dropbox's video format choice
 When I take videos on my iPhone and then have Dropbox upload them, they end up as `.mov` files with this video format:
 ```
-> ffprobe apple-dropbox-video.mov
+> ffprobe iphone-dropbox-video.mov
 ...
     Stream #0:0(und): Video: hevc (Main 10) (hvc1 / 0x31637668), yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67), 1920x1080, 3349 kb/s, 29.87 fps, 30 tbr, 600 tbn, 600 tbc (default)
     Metadata:
@@ -166,11 +178,11 @@ When I take videos on my iPhone and then have Dropbox upload them, they end up a
 ```
 (I'm not sure if this format results from choices made by Apple or by Dropbox – I might try to figure that out at some point.)
 
-If I try to do something simple like `ffmpeg -i apple-dropbox-video.mov apple-dropbox-video.ffmpeg.mov`, the colors look like shit – see original video on left and ffmpeg output on right:  
+If I try to do something simple like `ffmpeg -i iphone-dropbox-video.mov iphone-dropbox-video.ffmpeg.mov`, the colors look like shit – see original video on left and ffmpeg output on right:  
 ![Screen Shot 2023-02-16 at 10 25 54 AM](https://user-images.githubusercontent.com/23616964/219324714-1ecb526e-767e-4abf-98ed-276dcdd31089.png) ![Screen Shot 2023-02-16 at 10 25 56 AM](https://user-images.githubusercontent.com/23616964/219324754-e2a7579e-6cf2-43a1-9c6f-ba69fbca5142.png)  
 The output video has
 ```
-> ffprobe apple-dropbox-video.ffmpeg.mov
+> ffprobe iphone-dropbox-video.ffmpeg.mov
 ...
     Stream #0:0: Video: h264 (High 10) (avc1 / 0x31637661), yuv420p10le, 1080x1920, 1211 kb/s, 30 fps, 30 tbr, 15360 tbn, 60 tbc (default)
     Metadata:
@@ -180,6 +192,10 @@ The output video has
 ```
 Clearly a number of things are different, but not all these differences are related to color. From a bunch of googling and testing, it looks like the `bt2020nc/bt2020/arib-std-b67` part of the original video is the part related to color, and I can keep that by adding `-colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67` to my ffmpeg command, like so:
 
-    ffmpeg -i apple-dropbox-video.mov -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 apple-dropbox-video.ffmpeg.mov
+    ffmpeg -i iphone-dropbox-video.mov -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 iphone-dropbox-video.ffmpeg.mov
 
-This properly gives me the `yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67)` line when I `ffprobe` this output video, and the output video indeed looks very similar to the input video. However the output is still in h264 (avc) format, whereas we probably want it in the newer h265 (hevc) format. I'll add more info soon about formats.
+This properly gives me the `yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67)` line when I `ffprobe` this output video, and the output video indeed looks very similar to the input video. However the output is encoded with H.264, whereas I want to keep H.265 to match the original apple/dropbox video. Following the section above on video encoders, and choosing to keep higher-than-default image quality via `-crf 20`:
+
+   ffmpeg -i iphone-dropbox-video.mov -c:v libx265 -tag:v hvc1 -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 iphone-dropbox-video.ffmpeg.mov
+
+The resulting video is visually indistinguishable from the original iphone-dropbox video but about 3x smaller file size for the one video I've tried this on so far. Hurray.
