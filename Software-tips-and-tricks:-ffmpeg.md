@@ -196,6 +196,6 @@ Clearly a number of things are different, but not all these differences are rela
 
 This properly gives me the `yuv420p10le(tv, bt2020nc/bt2020/arib-std-b67)` line when I `ffprobe` this output video, and the output video indeed looks very similar to the input video. However the output is encoded with H.264, whereas I want to keep H.265 to match the original apple/dropbox video. Following the section above on video encoders, and choosing to keep higher-than-default image quality via `-crf 20`:
 
-   ffmpeg -i iphone-dropbox-video.mov -c:v libx265 -tag:v hvc1 -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 iphone-dropbox-video.ffmpeg.mov
+    ffmpeg -i iphone-dropbox-video.mov -c:v libx265 -tag:v hvc1 -colorspace bt2020nc -color_primaries bt2020 -color_trc arib-std-b67 iphone-dropbox-video.ffmpeg.mov
 
 The resulting video is visually indistinguishable from the original iphone-dropbox video but about 3x smaller file size for the one video I've tried this on so far. Hurray.
