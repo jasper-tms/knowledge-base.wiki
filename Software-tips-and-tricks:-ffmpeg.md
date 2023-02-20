@@ -5,12 +5,13 @@
 This provides framerate, bitrate, image size, and a lot more.
 
 # Conversions 
-### To convert between video formats
+### To convert between video file formats
     ffmpeg -i input.webm output.mp4
-
+There are a million ways to customize the default settings that come with each video file format, but this is the starting point.
 ### To turn a video into a series of images
     ffmpeg -i input.mp4 frame%04d.png
-
+- Pick your favorite image format – most common ones are supported.
+- `%04d` is substituted with a 4-digit zero-padded number that increments for each output image.
 ### To turn a series of images into a video
     ffmpeg -r 30 -i frames/frame%04d.png -pix_fmt yuv420p output.mp4 
 - Change `frame%04d.png` if needed to match the format of your frames’ filenames. `%04d` means 4-digit zero-padded number.
