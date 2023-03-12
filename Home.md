@@ -13,3 +13,6 @@ Welcome to the knowledge-base wiki!
 - [[Find grants]]
 - [Find scientific images](Scientific-image-aggregators)
 - Get in contact with [[Scientific artists]]
+
+## Learn neuroscience
+- [Introduction to Neuroscience](https://www.youtube.com/playlist?list=PLqgZEQsU_8E0l1P9bKR6yKOKPMpoJ_tLR) YouTube video series from Bing Brunton 
