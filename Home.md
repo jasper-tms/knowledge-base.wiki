@@ -3,6 +3,7 @@ Welcome to the knowledge-base wiki!
 ## Software tips and tricks
 - [ffmpeg](../wiki/Software-tips-and-tricks:-ffmpeg)
 - [git](../wiki/Software-tips-and-tricks:-git)
+- [[Install virtualenvwrapper to use Python virtual environments]]
 - [[Build a python package and upload it to PyPI]]
 
 ## Science utils
