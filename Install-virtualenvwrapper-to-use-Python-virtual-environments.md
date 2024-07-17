@@ -8,11 +8,9 @@ Python is mostly wonderful, but the lack of a built-in environment manager is on
 If any of these aren't true for you, go make them true before starting
 
 ### Figure out what python versions you have
-In your terminal you can type `python` and then press tab twice to ask the autocompleter to list all the possible completions of `python`, which should list all your python versions. You can also try `ls -l /usr/bin/python*` as an alternative.
+Open a terminal and type `python` but don't press enter – instead press tab twice to ask the autocompleter to list all the possible completions of `python`, which should list all your python executables. You will hopefully see something like `python3` as well as perhaps something like `python3.10` or so. For each python you have, you should run `python --version` or `python3 --version` to see exactly what version each of those is. (If you don't have any version of python3, you should install it from https://www.python.org/downloads/. Consider getting a version that was released around 2 years ago to ensure it's well tested. e.g. if it's 2024, probably install python3.11 which was released in 2022.) Note the most recent version of python you have. Then find out exactly where it is on your computer by running `which python3` (or whichever version you have), and note down the full filename of your latest python version – it will probably be something like `/usr/bin/python3/` or `/opt/homebrew/bin/python3`. We'll use this in the next step.
 
 ### Install a local (user-specific) copy of pip
-One key thing (that doesn't seem to really be mentioned in most install guides) is to be absolutely sure you know which version of python you use to run `get-pip.py`, because the pip that's installed will install packages for that specific version of python. e.g. [the official install instructions from pip](https://pip.pypa.io/en/stable/installation/) say to run `python get-pip.py`, but that's crazy because then you might not be totally sure which version of python you just used. So don't do that – run a command like one below where you very explicitly specify which version of python to use:
-
 Run this command: `curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py`  
 Example output of this command:
 ```
@@ -20,6 +18,8 @@ Example output of this command:
                                  Dload  Upload   Total   Spent    Left  Speed
 100 2544k  100 2544k    0     0  1773k      0  0:00:01  0:00:01 --:--:-- 1773k
 ```
+
+Next we will run the `get-pip.py` script to install pip. One key thing (which doesn't seem to really be mentioned in most install guides) is you want to be absolutely sure you know which version of python you use to run `get-pip.py`, because the pip that's installed will install packages for that specific version of python. e.g. [the official install instructions from pip](https://pip.pypa.io/en/stable/installation/) say to run `python get-pip.py`, but that's crazy because then you might not be totally sure which version of python you just used. So don't do that – run a command like one below where you very explicitly specify which version of python to use, being sure to use the full path to the latest version of python you have installed (identified in the step above):
 
 Run this command: `/usr/bin/python3.10 get-pip.py --user`  
 Example output of this command:
@@ -44,6 +44,10 @@ Successfully installed pip-23.2.1 wheel-0.41.2
 As you see, you now have `pip` in `~/.local/bin`, and that directory needs to be added to your `PATH`. Do so by adding this sort of line to your shell startup script (`~/.bashrc`):
 
     export PATH=$HOME/.local/bin:$PATH
+
+You could add this line via a terminal command if you prefer this to using a text editor:
+
+    echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc
 
 Then restart your terminal. The command `which pip` should now print out `/home/{you}/.local/bin/pip`.
 
