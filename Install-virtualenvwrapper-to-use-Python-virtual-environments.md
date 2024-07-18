@@ -8,7 +8,9 @@ Python is mostly wonderful, but the lack of a built-in environment manager is on
 If any of these aren't true for you, go make them true before starting
 
 ### Figure out what python versions you have
-Open a terminal and type `python` but don't press enter – instead press tab twice to ask the autocompleter to list all the possible completions of `python`, which should list all your python executables. You will hopefully see something like `python3` as well as perhaps something like `python3.10` or so. For each python you have, you should run `python --version` or `python3 --version` to see exactly what version each of those is. (If you don't have any version of python3, you should install it from https://www.python.org/downloads/. Consider getting a version that was released around 2 years ago to ensure it's well tested. e.g. if it's 2024, probably install python3.11 which was released in 2022.) Note the most recent version of python you have. Then find out exactly where it is on your computer by running `which python3` (or whichever version you have), and note down the full filename of your latest python version – it will probably be something like `/usr/bin/python3/` or `/opt/homebrew/bin/python3`. We'll use this in the next step.
+Open a terminal and type `python` but don't press enter – instead press tab twice to ask the autocompleter to list all the possible completions of `python`, which will list all your python executables. You will hopefully see something like `python3` as well as perhaps something like `python3.10` or so. For each python variant that was listed when you pressed tab twice, you should run `pythonXX --version` (replacing `XX` with whatever pythons were listed in the previous step) to see exactly what version each of those pythons is. If you only have a python2.7 and no version of python3, you should install a python3 from https://www.python.org/downloads/. Consider getting a version that was released around 2 years ago to ensure it's well tested. e.g. if it's 2024, probably install python3.11 which was released in 2022.
+
+From running the `--version` commands above, note down the most recent version of python3 you have. Then find out exactly where that python file is on your computer by running `which pythonXX` (for whichever python was the latest version), and note down the full filename of your latest python version – it will probably be something like `/usr/bin/python3/` or `/opt/homebrew/bin/python3`. We'll use this in the next step.
 
 ### Install a local (user-specific) copy of pip
 Run this command: `curl -o get-pip.py https://bootstrap.pypa.io/get-pip.py`  
@@ -41,15 +43,17 @@ Installing collected packages: wheel, pip
   Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
 Successfully installed pip-23.2.1 wheel-0.41.2
 ```
-As you see, you now have `pip` in `~/.local/bin`, and that directory needs to be added to your `PATH`. Do so by adding this sort of line to your shell startup script (`~/.bashrc`):
+In the output on your terminal, you **must** look at the `WARNING: The scripts pip, pip3 and pip3.10 are installed in...` line and see what folder pip was installed to. It can be `~/.local/bin` (typical on Linux) or `~/Library/Python/X.X/bin` (on some Macs) or perhaps something else. That directory needs to be added to your `PATH`. Add that folder to your path by adding this sort of line to your shell startup script (`~/.bashrc`):
 
     export PATH=$HOME/.local/bin:$PATH
 
-You could add this line via a terminal command if you prefer this to using a text editor:
+Replacing the path with whatever the `WARNING:` in the previous command told you about where pip is installed.
+
+If you're not used to using a text editor like vim, you could add the line above to your shell startup file this terminal command:
 
     echo 'export PATH=$HOME/.local/bin:$PATH' >> ~/.bashrc
 
-Then restart your terminal. The command `which pip` should now print out `/home/{you}/.local/bin/pip`.
+(replace `~/.bashrc` with `~/.zshrc` if you're on a Mac and using Z shell instead of bash.) After adding this line, restart your terminal. The command `which pip` should now print out `/home/{you}/.local/bin/pip` or equivalent if your pip is in a different location.
 
 ### Install a local (user-specific) copy of virtualenvwrapper
 Run this command: `pip install --user virtualenvwrapper`  
