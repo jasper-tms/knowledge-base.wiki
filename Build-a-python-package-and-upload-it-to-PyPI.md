@@ -17,7 +17,7 @@ After committing any code changes, update the version number in `setup.py` accor
 workon pypi
 pip install --upgrade pip build twine
 
-python setup.py sdist bdist_wheel
+python -m build
 twine upload -r testpypi dist/*
 ```
 Then make a virtualenv to test the upload
