@@ -15,7 +15,7 @@ After committing any code changes, update the version number in `setup.py` accor
 ```
 # Activate an environment has updated versions of `build` and `twine`
 workon pypi
-pip install --upgrade build twine
+pip install --upgrade pip build twine
 
 python setup.py sdist bdist_wheel
 twine upload -r testpypi dist/*
