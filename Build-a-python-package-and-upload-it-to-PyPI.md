@@ -10,7 +10,7 @@ A `pyproject.toml` file that specifies your package's information. See [PEP621](
 
 </details>
 
-### Build and upload
+### Build
 After committing any code changes, update the version number in `setup.py` according to the [semver.org](https://semver.org) guidelines and commit that change. Then:
 ```
 # Activate an environment has updated versions of `build` and `twine`
@@ -18,23 +18,40 @@ workon pypi
 pip install --upgrade pip build twine
 
 python -m build
+```
+
+### [Optional] Upload to testpypi and verify functionality
+After `python -m build` has completed successfully, run
+```
 twine upload -r testpypi dist/*
 ```
-Then make a virtualenv to test the upload
+to upload to the `testpypi` server. Then make a fresh python environment to test the package you just uploaded
 ```
+# mkvirtualenv is a command from virtualenvwrapper – if you use conda
+# or something else, use whatever command makes a new environment
 mkvirtualenv test-npimage
-# Install requirements from standard PyPI
-pip install -r requirements.txt
-# Install npimage from test PyPI
+
+# Some requirements may not exist on testpypi, so you may first
+# need to install requirements from standard PyPI via a command like:
+pip install -r requirements.txt  # If your package has a requirements.txt file
+pip install numpy scipy blah blah blah  # If you want/need to explicitly list the requirements
+
+# Then install your new testpypi package into the environment
 pip install -i https://test.pypi.org/simple/ numpyimage
 ```
-and test the changes to `npimage`
+and test the changes in python
 ```python
 import npimage
 blah = npimage.do_something()
 ```
-After verifying the new package looks good, upload it to standard PyPI
+After verifying the new package works as expected, you're good to go to upload it to standard PyPI
+
+### Upload to PyPI
+Just run
 ```
 twine upload dist/*
 ```
+and enter your PyPI account token.
+
+### Bookkeeping
 Finally, mark the release on Github through [New release](https://github.com/jasper-tms/npimage/releases/new)
