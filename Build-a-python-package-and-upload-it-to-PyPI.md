@@ -11,7 +11,7 @@ A `pyproject.toml` file that specifies your package's information. See [PEP621](
 </details>
 
 ### Build
-After committing any code changes, update the version number in `setup.py` according to the [semver.org](https://semver.org) guidelines and commit that change. Then:
+After committing any code changes, update the version number in `setup.py`/`pyproject.toml` according to the [semver.org](https://semver.org) guidelines and commit that change. Then:
 ```
 # Activate an environment has updated versions of `build` and `twine`
 workon pypi
