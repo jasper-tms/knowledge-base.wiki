@@ -3,7 +3,7 @@ _Originally written for [npimage](https://github.com/jasper-tms/npimage). Adapt 
 ### Prerequisites
 A `pyproject.toml` file that specifies your package's information. See [PEP621](https://peps.python.org/pep-0621) for a description of how to build a `pyproject.toml`. (If this is your first time doing this, you can get started most easily by copy-pasting the [example `pyproject.toml` file](https://peps.python.org/pep-0621/#example) and editing it.)
 
-<details><summary><i>[Old] Click to expand prerequisites for `setup.py`-based packages, which are no longer recommended – use `pyproject.toml` instead, described just below</i></summary>
+<details><summary><i>[Old] Click to expand prerequisites for `setup.py`-based packages, which are no longer recommended – use `pyproject.toml` instead, described just above</i></summary>
 
 - `setup.py`
 - If your `setup.py` references `requirements.txt`, you must have a file in the same directory as `setup.py` and `requirements.txt` named `MANIFEST.in` that contains the single line `include requirements.txt`
