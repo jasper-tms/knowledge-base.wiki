@@ -20,7 +20,9 @@ pip install --upgrade pip build twine
 python -m build
 ```
 
-### [Optional] Upload to testpypi and verify functionality
+### (Optional) Upload to testpypi and verify functionality
+<details><summary>Click to view optional steps</summary>
+
 After `python -m build` has completed successfully, run
 ```
 twine upload -r testpypi dist/*
@@ -44,7 +46,8 @@ and test the changes in python
 import npimage
 blah = npimage.do_something()
 ```
-After verifying the new package works as expected, you're good to go to upload it to standard PyPI
+After verifying the new package works as expected, you're good to go to upload it to standard PyPI (see next section).
+</details>
 
 ### Upload to PyPI
 Just run
@@ -52,6 +55,7 @@ Just run
 twine upload dist/*
 ```
 and enter your PyPI account token.
+
 
 ### Bookkeeping
 Finally, mark the release on Github through [New release](https://github.com/jasper-tms/npimage/releases/new)
