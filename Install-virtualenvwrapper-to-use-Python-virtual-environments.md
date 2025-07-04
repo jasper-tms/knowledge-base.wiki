@@ -1,10 +1,19 @@
-Python is mostly wonderful, but the lack of a built-in environment manager is one of its biggest weaknesses. While a few environment managers exist, new users can struggle to install them because the installation instructions are sometimes not very clear. Here's my version of installation instructions for `virtualenvwrapper`, my preferred environment manager.
+### Motivation
+Python's greatest strength is the large ecosystem of powerful packages that can be easily downloaded and used, allowing you to leverage the entire world's efforts to solve problems without having to solve them yourself. However, different packages can fight about what versions of other packages they want installed – a common experience is that one package might require that you have numpy version 2 installed where another package might require that you have numpy version 1 installed, and you can't have both installed at the same time. How do we handle this? We have to install these packages in different environments, which are basically boxes in which to install a collection of packages in a way that are completely isolated from what's happening in other boxes. Knowing how to make an environment for each different project you're working on so that each one can have its own collection of python packages is a fundamental Python skill.
+
+A few environment managers exist:
+- Python's built-in module `venv`
+- The Python Packaging Authority's module `virtualenv`, a more powerful version of `venv`
+- The community-developed `virtualenvwrapper`, which is just `virtualenv` plus some additional terminal commands improve quality of life
+- Anaconda's `conda`, which manages environments not just for python code but for software more generally
+
+Installing and using an environment manager is a critical for success in Python, but unfortunately the installation instructions for some of these environment managers are not very clear, making it hard for new users to get started. Here's my attempt at making clear installation instructions for `virtualenvwrapper`, my preferred environment manager.
 
 ### Prerequisites
 - Know the basics of using a terminal (bash or zsh)
-- Have some version of python installed
+- Have some version of python installed ([downloads page](https://www.python.org/downloads/))
 
-If any of these aren't true for you, go make them true before starting
+If either of these aren't true for you, go make them true before continuing.
 
 ### Figure out what python versions you have
 Open a terminal and type `python` but don't press enter – instead press tab twice to ask the autocompleter to list all the possible completions of `python`, which will list all your python executables. You will hopefully see something like `python3` as well as perhaps something like `python3.10` or so. For each python variant that was listed when you pressed tab twice, you should run `pythonXX --version` (replacing `XX` with whatever pythons were listed in the previous step) to see exactly what version each of those pythons is. If you only have a python2.7 and no version of python3, you should install a python3 from https://www.python.org/downloads/. Consider getting a version that was released around 2 years ago to ensure it's well tested. e.g. if it's 2024, probably install python3.11 which was released in 2022.
