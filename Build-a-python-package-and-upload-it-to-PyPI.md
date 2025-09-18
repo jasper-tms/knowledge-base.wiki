@@ -1,7 +1,9 @@
 _Originally written for [npimage](https://github.com/jasper-tms/npimage). Adapt the commands for your package name._
 
-### Prerequisites
+## Prerequisites
 A `pyproject.toml` file that specifies your package's information. See [PEP621](https://peps.python.org/pep-0621) for a description of how to build a `pyproject.toml`. (If this is your first time doing this, you can get started most easily by copy-pasting the [example `pyproject.toml` file](https://peps.python.org/pep-0621/#example) and editing it.)
+
+## Manually build and upload
 
 <details><summary><i>[Old] Click to expand prerequisites for `setup.py`-based packages, which are no longer recommended – use `pyproject.toml` instead, described just above</i></summary>
 
@@ -61,6 +63,10 @@ and enter your PyPI account token.
 ### Bookkeeping
 Finally, mark the release on Github through [New release](https://github.com/jasper-tms/npimage/releases/new)
 
----
-# Configure GitHub to automatically run the workflow above steps
-If you add a `publish.yml` to your github repo in the folder `.github/workflows/` that looks like [this example](https://github.com/jasper-tms/npimage/blob/main/.github/workflows/publish.yml), GitHub will do the steps above automatically. You can configure this action to trigger on whatever event you want, but the example triggers any time a change to `pyproject.toml` is pushed. If that change involved a change in the version number, the action will succeed and a new version of the package will appear automatically on PyPI. (If that change didn't involve a change in version number, the action will harmlessly fail.)
+
+## Configure GitHub to automatically build and publish
+If you add a `publish.yml` to your github repo in the folder `.github/workflows/` that looks like [this example](https://github.com/jasper-tms/npimage/blob/main/.github/workflows/publish.yml), GitHub will do the steps above automatically. You can configure this action to trigger on whatever event you want via the `on:` block, but the example triggers any time a change to `pyproject.toml` is pushed, which works well. If that change to `pyproject.toml` involved a change in the version number, the action will succeed and a new version of the package will appear automatically on PyPI. (If that change didn't involve a change in version number, the action will harmlessly fail.)
+
+For the action to succeed, PyPI needs to know that you want to allow this GitHub action to upload packages on your behalf. You can do this in one of two ways:
+- Give GitHub an API key that PyPI generates. To do this, go to https://pypi.org/manage/project/numpyimage/settings/ (replacing `numpyimage` with the name of your project), click `Create a token for numpyimage`, copy that token, then go to https://github.com/jasper-tms/npimage/settings/secrets/actions (but for your repo), click `New repository secret`, name it `PYPI_UPLOAD_TOKEN` (matching the variable name in `publish.yml`), and press save.
+- Tell PyPI that this GitHub action is a "Trusted Publisher", in which case the action doesn't need an API key. To do this, go to https://pypi.org/manage/project/numpyimage/settings/publishing/?provider=github&owner=jasper-tms&repository=npimage&workflow_filename=publish.yml (the bits in the URL after the `?` pre-fill the form with the correct values for my project, so be sure to change them) and press `Add`.
