@@ -13,7 +13,7 @@ There are a million `.gitignore` templates online. Here are a few entries to sta
 build/
 dist/
 *.egg-info
-.*pyc
+*.pyc
 .ipynb_checkpoints
 *.swp
 .DS_Store
