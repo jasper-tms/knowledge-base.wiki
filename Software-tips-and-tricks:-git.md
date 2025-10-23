@@ -6,7 +6,18 @@ I have my git token stored in `~/.git_token`. Make sure to `chmod 400 ~/.git_tok
 
 ## .gitignore
 #### Ignore certain uncommitted files
-To have a file in a repo that isn’t committed and which you want git to ignore (i.e. not tell you “Untracked file!” every time you `git status`), create a file named `.gitignore` in the repo and put the name of the file in there. You can define a global `.gitignore` file that will be used by all repos by putting it somewhere like `~/.gitignore_global` and then calling `git config --global core.excludesfile ~/.gitignore_global`
+To have a file in a repo that isn’t committed and which you want git to ignore (i.e. not tell you “Untracked file!” every time you `git status`), create a file named `.gitignore` in the repo and put the name of the file in there. You can define a global `.gitignore` file that will be used by all repos by putting it somewhere like `~/.gitignore_global` and then calling `git config --global core.excludesfile ~/.gitignore_global`.
+
+There are a million `.gitignore` templates online. Here are a few entries to start with:
+```
+build/
+dist/
+*.egg-info
+.*pyc
+.ipynb_checkpoints
+*.swp
+
+```
 
 ####  Ignore changes to a committed file
 If you want to make changes to a committed file but not have git see those changes, meaning the file would not be listed in `git status`, putting it in .gitignore won’t do it. Instead call `git update-index --skip-worktree $filename` and it’ll be ignored. Call this again but with `--no-skip-worktree` to make git see the changes again.
