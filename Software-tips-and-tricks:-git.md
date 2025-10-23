@@ -16,7 +16,6 @@ dist/
 .*pyc
 .ipynb_checkpoints
 *.swp
-
 ```
 
 ####  Ignore changes to a committed file
